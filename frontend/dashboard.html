@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>DTG</h2>
+
+    <ul>
+      <li class="active" onclick="showSection('home',this)">🏠 Dashboard</li>
+      <li onclick="showSection('checker',this)">🧠 Check Message</li>
+      <li onclick="logout()">🚪 Logout</li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="home" class="section">
+
+      <div class="cards">
+        <div class="card">⚠️ Threat Alerts: 5</div>
+        <div class="card">📊 Risk Level: Medium</div>
+        <div class="card">👥 Reports: 18</div>
+      </div>
+
+      <div class="charts">
+        <canvas id="barChart"></canvas>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+    </div>
+
+    <!-- CHECK MESSAGE -->
+    <div id="checker" class="section" style="display:none">
+
+      <div class="checker">
+        <h2>Check Message</h2>
+
+        <textarea id="msg" placeholder="Enter message..."></textarea>
+
+        <button onclick="checkMsg()">Analyze</button>
+
+        <p id="result"></p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+  window.location.href="login.html";
+}
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  window.location.href="login.html";
+}
+
+function showSection(id,el){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+
+  document.querySelectorAll(".sidebar li").forEach(i=>i.classList.remove("active"));
+  el.classList.add("active");
+}
+
+function checkMsg(){
+  let msg = document.getElementById("msg").value.toLowerCase();
+
+  if(msg.includes("otp") || msg.includes("bank") || msg.includes("loan")){
+    document.getElementById("result").innerText="⚠️ Fraud detected!";
+  } else {
+    document.getElementById("result").innerText="✅ Safe message";
+  }
+}
+
+/* Charts */
+new Chart(document.getElementById("barChart"), {
+  type: "bar",
+  data: {
+    labels: ["Mon","Tue","Wed","Thu","Fri"],
+    datasets:[{label:"Fraud",data:[2,5,3,6,4]}]
+  }
+});
+
+new Chart(document.getElementById("pieChart"), {
+  type: "pie",
+  data: {
+    labels:["Safe","Fraud"],
+    datasets:[{data:[70,30]}]
+  }
+});
+</script>
+
+</body>
+</html>
